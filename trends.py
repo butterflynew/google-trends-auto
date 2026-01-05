@@ -2,7 +2,9 @@ from pytrends.request import TrendReq
 import json
 
 pytrends = TrendReq(hl='en-IN', tz=330)
-trends = pytrends.trending_searches(pn='india')
+
+# THIS works on GitHub Actions (trending_searches does NOT)
+trends = pytrends.today_searches(pn='IN')
 
 keywords = [
     "startup","business","company","market",
@@ -11,7 +13,7 @@ keywords = [
 ]
 
 result = []
-for t in trends[0].tolist():
+for t in trends:
     if any(k in t.lower() for k in keywords):
         result.append({
             "topic": t,
