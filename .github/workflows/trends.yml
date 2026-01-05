@@ -1,0 +1,31 @@
+name: Google Trends Auto
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install pytrends
+        run: pip install pytrends
+
+      - name: Run trends script
+        run: python trends.py
+
+      - name: Commit trends.json
+        run: |
+          git config --global user.name "bot"
+          git config --global user.email "bot@github.com"
+          git add trends.json
+          git commit -m "update trends" || echo "no changes"
+          git push
